@@ -33,4 +33,5 @@ syncthing \
 unzip \
 vulkan-tools \
 yt-dlp \
+g++ \
 zip
