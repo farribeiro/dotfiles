@@ -5,7 +5,7 @@ require "sai":ca_none()
 local aria = "aria2c %s " .. arg[2]
 local handlers = {
 	["bittorrent"] = function() return aria:format("-V") end,
-	["download"] = function() return aria:format("-j 32 -c") end
+	["download"] = function() return aria:format("-x 16 -s 16 -c") end
 }
 handlers["t"] = handlers["bittorrent"]
 handlers["d"] = handlers["download"]
