@@ -4,5 +4,5 @@
 --Interrupt-Driven Clock
 --Continually pulses pin A, turning on/off once per second.
 
-port.c = not pin.a and true
+port.c = not pin.a
 interrupt(5) -- Segundos
