@@ -3,29 +3,22 @@
 local u = require "util_tables"
 local c = ""
 local canais = {
-	["atcraft"] = { { animetrom = "animetrom.ddns.net:30000" } },
+	["atcraft"] = { { animetrom = "animetrom.animetrom.com:30000" } },
+	["atcraft-mineclonia"] = { { animetrom = "animetrom.animetrom.com:30001" } },
 	["bigferias"] = { { darcksama = "minetest-biglinux2.ddns.net:30003" } },
 	["bigworld"] = { { darcksama = "minetest-biglinux2.ddns.net:30000" } },
-	["brazucas"] = { { lunovox = "brazucas.duckdns.org:30001" } },
+	["brazucas"] = { { lunovox = "brazucas.animetrom.com:30001" } },
 	["comitenerd"] = { { gustavo = "mine.comitenerd.com.br:30000" } },
 	["joseworld_revolution"] = { { darcksama = "minetest-biglinux2.ddns.net:30002" } },
-	["mercurio"] = { { ronoaldo = "mercurio.ronoaldo.dev.br:30000" } },
-	["mercurio_beta"] = { { ronoaldo = "mercurio.ronoaldo.dev.br:30001" } },
+	-- ["mercurio"] = { { ronoaldo = "mercurio.ronoaldo.dev.br:30000" } },
+	-- ["mercurio_beta"] = { { ronoaldo = "mercurio.ronoaldo.dev.br:30001" } },
 	["mercurio_dev"] = { { ronoaldo = "" } },
 	["outhere"] = { { apercy = "132.226.251.210:30000" } },
 	["chuia"] = { { chuia = "" } },
 	["espertamente"] = { { espertamente = "minetest.espertamente.com.br:30000" } },
+	-- ["complexoalemao"]
 	["luizinhosrv"] = { { luizinho_lfl = "" } }
 }
-
--- 2. Definir o cabeçalho e formato da linha (TTY)
--- Larguras: Canal (12), Matrix (25), OFTC (15), RedeSul (12), Telegram (30)
---[[
-local function h(qt) return ("%%-%ss"):format(qt) end
-local valores = { h(20), h(34), h(34), h(34), h(34), h(34), h(34) }
-
-local header_fmt = ("| %s |"):format(table.concat(valores, " | "))
-]] --
 
 local valores = {}
 
@@ -41,15 +34,6 @@ print((header_fmt:format("Server",
 	"ronoaldo",
 	"luizinho_lfl"
 )))
-
---[[
-local function r(qt) return ("-"):rep(qt) end
-valores = nil
-valores = { r(22), r(36), r(36), r(36), r(36), r(36), r(36) }
-print(("|%s|"):format(table.concat(valores, "|")))
-]] --
-
--- 3. Iterar pelos canais ordenados e extrair valores das sub-tabelas
 
 for _, nome in ipairs(u.nomes_ordenados(canais)) do
 	local info = canais[nome]
